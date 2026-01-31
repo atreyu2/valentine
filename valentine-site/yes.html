@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>She Said Yes 💘</title>
+  <style>
+    body{
+      margin:0; height:100vh; display:flex; align-items:center; justify-content:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(circle at top, #2b1055, #0f1020);
+      color:#fff; overflow:hidden;
+    }
+    .box{
+      text-align:center;
+      padding: 34px 26px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+      width:min(720px, 92vw);
+    }
+    h1{ margin:0 0 10px; font-size: clamp(30px, 4vw, 52px); }
+    p{ margin:0; color: rgba(255,255,255,0.9); font-size: 18px; line-height:1.6; }
+    .small{ margin-top:18px; font-size: 14px; color: rgba(255,255,255,0.75); }
+    .confetti{
+      position:absolute; width:10px; height:18px; top:-30px;
+      animation: fall linear infinite;
+      opacity: 0.9;
+    }
+    @keyframes fall{
+      from { transform: translateY(-40px) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Yesssss!! 💖💖💖</h1>
+    <p>
+      You just made me the happiest person.<br>
+      Happy Valentine’s, my love 💘
+    </p>
+    <div class="small">— Trey</div>
+  </div>
+
+<script>
+  function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+  const colors = ["#ff2e63","#ff4d88","#ffd6e6","#ffffff","#ffcc00","#7df9ff"];
+
+  for(let i=0;i<90;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left = rand(0,100) + "vw";
+    c.style.background = colors[rand(0,colors.length-1)];
+    c.style.animationDuration = rand(5,11) + "s";
+    c.style.animationDelay = rand(0,6) + "s";
+    c.style.transform = `rotate(${rand(0,360)}deg)`;
+    document.body.appendChild(c);
+  }
+</script>
+</body>
+</html>
